@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Install Skyshot
+Comment=Installs or updates Skyshot (screenshots and recordings for SteamOS)
+Icon=system-software-install
+Exec=konsole --hold -e bash -c 'f=$(mktemp); if curl -fsL "https://raw.githubusercontent.com/Trantlion/skyshot/main/packaging/install-skyshot.sh" -o "$f"; then bash "$f"; else printf "Skyshot couldn’t be installed.\\nIts download page couldn’t be reached. Check that you’re online and try again later.\\n"; fi; rm -f "$f"'
+Terminal=false

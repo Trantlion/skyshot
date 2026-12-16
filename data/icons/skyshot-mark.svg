@@ -1,0 +1,13 @@
+<svg width="276" height="276" viewBox="118 118 276 276" fill="none" xmlns="http://www.w3.org/2000/svg">
+<!-- Skyshot mark: the app icon without its tile, for the About page -->
+<defs>
+<linearGradient id="sky" x1="256" y1="168" x2="256" y2="344" gradientUnits="userSpaceOnUse">
+<stop stop-color="#2E4A78" stop-opacity="0"/>
+<stop offset="0.45" stop-color="#4A6A9C"/>
+<stop offset="0.82" stop-color="#C9A570"/>
+<stop offset="1" stop-color="#F2DEB6"/>
+</linearGradient>
+</defs>
+<path d="M324 160H188C172.536 160 160 172.536 160 188V324C160 339.464 172.536 352 188 352H324C339.464 352 352 339.464 352 324V188C352 172.536 339.464 160 324 160Z" fill="url(#sky)"/>
+<path d="M128 204V164C128 140 140 128 164 128H204M384 204V164C384 140 372 128 348 128H308M384 308V348C384 372 372 384 348 384H308M128 308V348C128 372 140 384 164 384H204" stroke="#D7B375" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,33 @@
+[package]
+name = "skyshot"
+version = "1.0.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+description = "Screenshots on SteamOS that just work"
+
+[dependencies]
+# Showing things on screen, and the capture overlay above everything
+gtk = { version = "0.11", package = "gtk4", features = ["v4_14"] }
+gtk4-layer-shell = "0.8"
+# Talking to KDE (shortcuts) and KWin (screenshots)
+zbus = "5"
+# Saving pictures
+png = "0.17"
+# File names with date and time
+chrono = "0.4"
+# Which symbol Shift + 3 types on the user's keyboard layout
+xkbcommon = "0.8"
+# The shutter sound and recording videos
+gstreamer = "0.25"
+# KDE's screen recording access (a Wayland protocol, protocols/zkde-screencast-unstable-v1.xml)
+wayland-client = "0.31"
+wayland-scanner = "0.31"
+# Reading the window list KWin sends (window mode)
+serde_json = "1"
+# Noticing Ctrl + C, to tell KDE that Skyshot stopped
+libc = "0.2"
+# The user's Desktop folder (also when it has another name, in another language)
+dirs = "6"
+
+[profile.release]
+strip = true

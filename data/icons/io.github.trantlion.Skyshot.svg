@@ -1,0 +1,28 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+<!-- Skyshot app icon: "D · A piece of sky" -->
+<path d="M116 0H396C460.065 0 512 51.935 512 116V396C512 460.065 460.065 512 396 512H116C51.935 512 0 460.065 0 396V116C0 51.935 51.935 0 116 0Z" fill="url(#tile)"/>
+<path d="M116 0H396C460.065 0 512 51.935 512 116V396C512 460.065 460.065 512 396 512H116C51.935 512 0 460.065 0 396V116C0 51.935 51.935 0 116 0Z" fill="url(#sheen)"/>
+<path d="M324 160H188C172.536 160 160 172.536 160 188V324C160 339.464 172.536 352 188 352H324C339.464 352 352 339.464 352 324V188C352 172.536 339.464 160 324 160Z" fill="url(#sky)"/>
+<path d="M128 204V164C128 140 140 128 164 128H204M384 204V164C384 140 372 128 348 128H308M384 308V348C384 372 372 384 348 384H308M128 308V348C128 372 140 384 164 384H204" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" stroke="url(#frame)"/>
+<defs>
+<linearGradient id="tile" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+<stop stop-color="#202A40"/>
+<stop offset="1" stop-color="#0E0E12"/>
+</linearGradient>
+<linearGradient id="sheen" x1="256" y1="0" x2="256" y2="256" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F5F0F6" stop-opacity="0.1"/>
+<stop offset="1" stop-color="#F5F0F6" stop-opacity="0"/>
+</linearGradient>
+<linearGradient id="sky" x1="256" y1="168" x2="256" y2="344" gradientUnits="userSpaceOnUse">
+<stop stop-color="#2E4A78" stop-opacity="0"/>
+<stop offset="0.45" stop-color="#4A6A9C"/>
+<stop offset="0.82" stop-color="#C9A570"/>
+<stop offset="1" stop-color="#F2DEB6"/>
+</linearGradient>
+<linearGradient id="frame" x1="120" y1="120" x2="392" y2="392" gradientUnits="userSpaceOnUse">
+<stop stop-color="#D7B375" stop-opacity="0.12"/>
+<stop offset="0.55" stop-color="#D7B375"/>
+<stop offset="1" stop-color="#F2DEB6"/>
+</linearGradient>
+</defs>
+</svg>

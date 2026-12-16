@@ -1,0 +1,768 @@
+/* =========================================================
+   Skyshot – stylesheet
+   ========================================================= */
+
+/* Design tokens */
+:root {
+  --color-text:            #F4F4F7;
+  --color-bar-glass:       rgba(34, 34, 42, 0.40);
+  --overlay-hairline:      rgba(245, 240, 246, 0.07);
+  --radius-pill:           999px;
+  --font-family:           "Inter", sans-serif;
+  --font-counter:          "Sintony", "Inter", sans-serif;  /* running numbers, like a stopwatch */
+
+  --color-error:           #F07070;
+  --color-text-muted:      #9A9AA8;
+  --color-text-on-light:   #0E0E12;
+  --color-warm-white:      #F5F0F6;
+  --overlay-glass:         rgba(245, 240, 246, 0.10);
+  --overlay-button-hover:  rgba(245, 240, 246, 0.14);
+
+  /* Settings */
+  --color-dialog:          #24242C;
+  --color-menu:            #2A2A33;
+  --color-field:           #141419;
+  --color-accent:          #D7B375;
+  --color-text-soft:       rgba(244, 244, 247, 0.75);
+  --overlay-subtle:        rgba(245, 240, 246, 0.04);
+  --overlay-hover:         rgba(245, 240, 246, 0.05);
+  --overlay-active:        rgba(245, 240, 246, 0.08);
+  --overlay-menu-hover:    rgba(245, 240, 246, 0.09);
+  --overlay-button:        rgba(245, 240, 246, 0.08);
+  --overlay-track:         rgba(245, 240, 246, 0.15);
+  --overlay-focus:         rgba(245, 240, 246, 0.60);
+  --overlay-sidebar:       rgba(0, 0, 0, 0.14);
+  --radius-row:            8px;
+  --radius-control:        10px;
+  --radius-menu:           12px;
+  --shadow-3: 0 16px 40px rgba(0, 0, 0, 0.60), 0 2px 8px rgba(0, 0, 0, 0.35);
+  --text-caption:          11px;
+  --text-small:            12px;
+  --text-meta:             13px;
+  --text-body:             14px;
+  --text-dialog:           20px;
+
+  /* New in Skyshot (capture overlay) */
+  --capture-readout-bg:    rgba(34, 34, 42, 0.82);  /* bar-glass, more solid: no blur on a frozen screen */
+  --capture-glass-tint:    rgba(34, 34, 42, 0.55);  /* over Skyshot's own blur of the frozen screen */
+}
+
+/* The capture overlay: the window itself is invisible, the frozen screen is drawn inside. */
+window.skyshot-overlay {
+  background: none;
+}
+
+/* Readout next to the pointer: position, or the size while dragging */
+.readout {
+  background-color: var(--capture-readout-bg);
+  color: var(--color-text);
+  border: 1px solid var(--overlay-hairline);
+  border-radius: var(--radius-pill);
+  padding: 5px 10px;
+  font-family: var(--font-counter);
+  font-size: 12px;
+  font-weight: 700;
+  font-feature-settings: "tnum";
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+}
+
+/* The quiet line around what is being recorded: drawn, the window itself is invisible
+ */
+window.recording-frame-window {
+  background: none;
+}
+
+/* Recording control */
+window.recording-control-window {
+  background: none;
+}
+
+.recording-control {
+  background-color: var(--capture-readout-bg);
+  border: 1px solid var(--overlay-glass);
+  border-radius: var(--radius-pill);
+  padding: 6px 6px 6px 16px;
+  min-height: 28px;
+  margin: 8px;                                   /* room for the shadow */
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.30);
+  font-family: var(--font-family);
+}
+
+.recording-control.saving {
+  padding-right: 16px;
+}
+
+/* Breathes slowly; stands still when animations are off */
+.rec-dot {
+  min-width: 8px;
+  min-height: 8px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-error);
+  animation: rec-breathe 2s ease-in-out infinite;
+}
+
+.recording-control.saving .rec-dot {
+  background-color: var(--color-text-muted);
+  animation: none;
+}
+
+@keyframes rec-breathe {
+  0%   { opacity: 1; }
+  50%  { opacity: 0.5; }
+  100% { opacity: 1; }
+}
+
+.rec-time {
+  color: var(--color-text);
+  font-family: var(--font-counter);
+  font-size: 14px;
+  font-weight: 700;
+  font-feature-settings: "tnum";
+}
+
+.recording-control.saving .rec-time {
+  color: var(--color-text-muted);
+  font-family: var(--font-family);              /* "Saving…" is words, not a counter */
+  font-weight: 600;
+}
+
+/* Stop: round; warm white on hover – the one action */
+button.rec-stop {
+  min-width: 28px;
+  min-height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: var(--overlay-button-hover);
+  box-shadow: none;
+  outline: none;
+}
+
+button.rec-stop:hover {
+  background: var(--color-warm-white);
+}
+
+.rec-square {
+  min-width: 10px;
+  min-height: 10px;
+  border-radius: 2px;
+  background-color: var(--color-text);
+}
+
+button.rec-stop:hover .rec-square {
+  background-color: var(--color-text-on-light);
+}
+
+/* Choosing the screen to record.
+   Frosted glass: the frozen screen behind it, blurred by Skyshot, with a light dark tint. */
+.screen-label {
+  border-radius: 20px;                           /* radius/card */
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), 0 2px 6px rgba(0, 0, 0, 0.30);
+}
+
+.screen-label-content {
+  background-color: var(--capture-glass-tint);
+  border: 1px solid var(--overlay-glass);
+  border-radius: 20px;
+  padding: 18px 24px 16px 24px;
+  font-family: var(--font-family);
+}
+
+.screen-label-title {
+  color: var(--color-text);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.screen-label-which {
+  color: var(--color-text-muted);
+  font-size: 13px;
+}
+
+.screen-label-hint {
+  color: var(--color-text-muted);
+  font-size: 12px;
+}
+
+/* A key cap */
+.key {
+  min-height: 24px;
+  padding: 0 8px;
+  border-radius: 6px;
+  border: 1px solid var(--overlay-hairline);
+  background-color: var(--overlay-hairline);
+  color: var(--color-text);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+
+/* =========================================================
+   Skyshot Settings
+   ========================================================= */
+window.skyshot-settings {
+  background-color: var(--color-dialog);
+  color: var(--color-text);
+  font-family: var(--font-family);
+  font-size: var(--text-body);
+}
+
+/* Rounded (20 px), with a soft shadow and a hairline edge.
+   GTK draws this edge itself (the window has no KDE title bar). */
+window.skyshot-settings.csd {
+  border-radius: 20px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.60), 0 4px 12px rgba(0, 0, 0, 0.35),
+              0 0 0 1px rgba(245, 240, 246, 0.07);
+}
+
+window.skyshot-settings.csd.maximized,
+window.skyshot-settings.csd.fullscreen,
+window.skyshot-settings.csd.tiled,
+window.skyshot-settings.csd.tiled-top,
+window.skyshot-settings.csd.tiled-bottom,
+window.skyshot-settings.csd.tiled-left,
+window.skyshot-settings.csd.tiled-right {
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* Everything inside follows the rounded corners (the category list's darker background too) */
+.settings-body {
+  border-radius: 20px;
+}
+
+window.skyshot-settings.maximized .settings-body,
+window.skyshot-settings.fullscreen .settings-body {
+  border-radius: 0;
+}
+
+.dialog-title {
+  color: var(--color-text);
+  font-size: var(--text-dialog);
+  font-weight: 700;
+}
+
+.section-label {
+  color: var(--color-text-muted);
+  font-size: var(--text-caption);
+  font-weight: 600;
+  letter-spacing: 0.66px;   /* 6 % */
+}
+
+/* Categories on the left: darker, 240 px */
+.settings-categories {
+  padding: 24px 16px 16px 16px;
+  border-right: 1px solid var(--overlay-hairline);
+  background-color: var(--overlay-sidebar);
+}
+
+/* "Skyshot" on the same line as the page title (24 px from the top), 20 px above the first
+   category */
+.settings-categories .dialog-title {
+  margin: 0 0 20px 0;
+}
+
+/* Menu entries: 32 px, Meta/Medium; the chosen one highlighted */
+.menu-item {
+  min-height: 32px;
+  padding: 0 8px 0 10px;
+  border: none;
+  border-radius: var(--radius-row);
+  background: none;
+  box-shadow: none;
+  color: var(--color-text);
+  font-size: var(--text-meta);
+  font-weight: 500;
+}
+
+.menu-item.selected {
+  background-color: var(--overlay-menu-hover);
+}
+
+.menu-item image {
+  color: var(--color-text-muted);
+}
+
+.menu-item:hover {
+  background-color: var(--overlay-menu-hover);
+}
+
+/* Categories */
+.menu-item.page-item {
+  padding: 0 10px;
+  color: var(--color-text-soft);
+  font-size: var(--text-body);
+  font-weight: 400;
+}
+
+.menu-item.page-item image.category-icon {
+  color: var(--color-text-muted);
+}
+
+.menu-item.page-item:hover {
+  background-color: var(--overlay-hover);
+  color: var(--color-text);
+}
+
+.menu-item.page-item.active {
+  background-color: var(--overlay-active);
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+.menu-item.two-line {
+  padding: 7px 8px 7px 10px;
+}
+
+.menu-hint {
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+  font-weight: 400;
+}
+
+.settings-separator {
+  min-height: 1px;
+  margin: 9px 12px;
+  background-color: var(--overlay-hairline);
+}
+
+/* The chosen category: its title 24 px from the top, on one line with "Skyshot" and centred on
+   × (32 px, 20 px from the top and right edge); the first section 28 px below */
+.settings-header {
+  padding: 20px 20px 28px 26px;
+}
+
+.settings-page {
+  margin: 0 26px 28px 26px;
+}
+
+.settings-heading {
+  margin-left: 4px;
+}
+
+.icon-button {
+  min-width: 32px;
+  min-height: 32px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-control);
+  background: none;
+  box-shadow: none;
+  color: var(--color-text-muted);
+}
+
+.icon-button:hover {
+  background-color: var(--overlay-hover);
+}
+
+.settings-card {
+  border: 1px solid var(--overlay-hairline);
+  border-radius: var(--radius-menu);
+  background-color: var(--overlay-subtle);
+}
+
+.settings-divider {
+  min-height: 1px;
+  margin-left: 16px;
+  background-color: var(--overlay-hairline);
+}
+
+.settings-row {
+  min-height: 28px;
+  padding: 12px 16px;
+}
+
+.settings-row.clickable:hover {
+  background-color: var(--overlay-hover);
+}
+
+.settings-name {
+  color: var(--color-text);
+  font-size: var(--text-body);
+  font-weight: 500;
+}
+
+.settings-desc,
+.settings-note {
+  color: var(--color-text-muted);
+  font-size: var(--text-meta);
+}
+
+.settings-note {
+  margin: 0 4px;
+}
+
+/* A calm amber note at the top of a page */
+.settings-alert {
+  padding: 12px 16px;
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-menu);
+  background-color: var(--overlay-subtle);
+  color: var(--color-text);
+  font-size: var(--text-meta);
+}
+
+.settings-alert image {
+  color: var(--color-accent);
+}
+
+/* Buttons: translucent = secondary; amber only for the one call to action */
+.secondary-button,
+.accent-button {
+  padding: 10px 18px;
+  border: none;
+  border-radius: var(--radius-control);
+  box-shadow: none;
+  font-size: var(--text-body);
+  font-weight: 600;
+}
+
+.secondary-button {
+  background: var(--overlay-button);
+  color: var(--color-text);
+}
+
+.secondary-button:hover {
+  background: var(--overlay-button-hover);
+}
+
+.accent-button {
+  background: var(--color-accent);
+  color: var(--color-text-on-light);
+}
+
+.accent-button:hover {
+  background: #E2C08A;
+}
+
+.accent-button:disabled,
+.secondary-button:disabled {
+  opacity: 0.35;
+}
+
+/* The chosen folder, shown like a field */
+.settings-folder {
+  min-height: 32px;
+  padding: 0 12px 0 10px;
+  border: 1px solid var(--overlay-hairline);
+  border-radius: var(--radius-control);
+  background-color: var(--color-field);
+  font-size: var(--text-meta);
+  font-weight: 500;
+}
+
+.settings-folder image {
+  color: var(--color-text-muted);
+}
+
+/* Dropdown field */
+menubutton.settings-dropdown > button {
+  min-height: 16px;
+  padding: 8px 8px 8px 12px;
+  border: 1px solid var(--overlay-hairline);
+  border-radius: var(--radius-control);
+  background-color: var(--color-field);
+  box-shadow: none;
+  color: var(--color-text);
+  font-size: var(--text-meta);
+  font-weight: 500;
+}
+
+menubutton.settings-dropdown > button:hover {
+  border-color: rgba(245, 240, 246, 0.16);
+}
+
+menubutton.settings-dropdown.open > button {
+  border-color: rgba(245, 240, 246, 0.24);
+}
+
+menubutton.settings-dropdown image.chevron {
+  color: var(--color-text-muted);
+}
+
+
+
+/* Menus: context menu */
+popover.context-menu > contents {
+  padding: 4px;
+  border: 1px solid rgba(245, 240, 246, 0.08);
+  border-radius: var(--radius-menu);
+  background-color: var(--color-menu);
+  box-shadow: var(--shadow-3);
+  color: var(--color-text);
+}
+
+popover.dropdown-menu {
+  margin-top: 4px;
+}
+
+popover.dropdown-menu .menu-item {
+  min-width: 280px;
+}
+
+/* Switch: amber when on */
+/* GTK makes a switch twice as wide as its knob (plus its own padding): a 16 px knob with 2 px
+   padding gives a 36 × 20 track. (A margin around the knob made it 40 wide.) */
+.settings-card switch {
+  min-width: 0;
+  min-height: 0;
+  padding: 2px;
+  border: none;
+  border-radius: var(--radius-pill);
+  outline: none;
+  background-color: var(--overlay-track);
+  box-shadow: none;
+}
+
+.settings-card switch:checked {
+  background-color: var(--color-accent);
+}
+
+.settings-card switch > slider {
+  min-width: 16px;
+  min-height: 16px;
+  margin: 0;
+  border: none;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-warm-white);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+/* The marks inside the track, drawn by GTK as
+   shapes at the screen's own sharpness:
+   on  – a warm-white line 1.5 × 8 at x 9.25, y 6
+   off – a muted ring 8 × 8 (1.5 thick) at x 22, y 6
+   The knob sits on the other side. */
+.settings-card switch > image {
+  opacity: 0;
+}
+
+.settings-card switch {
+  background-image: radial-gradient(circle closest-side, rgba(154, 154, 168, 0) 2.3px, rgb(154, 154, 168) 2.6px,
+                                    rgb(154, 154, 168) 3.7px, rgba(154, 154, 168, 0) 4px);
+  background-repeat: no-repeat;
+  background-size: 8px 8px;
+  background-position: 22px 6px;
+}
+
+.settings-card switch:checked {
+  background-image: linear-gradient(rgb(245, 240, 246), rgb(245, 240, 246));
+  background-size: 1.5px 8px;
+  background-position: 9.25px 6px;
+}
+
+/* Off: the knob is the plain text white, on: warm white */
+.settings-card switch:not(:checked) > slider {
+  background-color: var(--color-text);
+}
+
+.settings-card switch:focus-visible {
+  outline: 2px solid var(--overlay-focus);
+  outline-offset: 2px;
+}
+
+/* Scroll bar: hidden at rest, shown while scrolling; 4 px at 20 %,
+   8 px at 35 % when hovered. No track, no arrows, nothing from the system theme (its own
+   margins gave GTK warnings about negative sizes). */
+window.skyshot-settings scrollbar {
+  background: none;
+  border: none;
+  box-shadow: none;
+}
+
+window.skyshot-settings scrollbar.vertical {
+  margin: 0 6px 6px 0;
+}
+
+window.skyshot-settings scrollbar.horizontal {
+  opacity: 0;
+}
+
+window.skyshot-settings scrollbar button {
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: none;
+  opacity: 0;
+}
+
+window.skyshot-settings scrollbar trough {
+  margin: 0;
+  border: none;
+  background: none;
+}
+
+window.skyshot-settings scrollbar slider {
+  min-width: 4px;
+  min-height: 24px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  outline: none;
+  box-shadow: none;
+  background-image: none;
+  background-color: rgba(245, 240, 246, 0.2);
+  transition: min-width 120ms ease-out, background-color 120ms ease-out;
+}
+
+window.skyshot-settings scrollbar.hovering slider,
+window.skyshot-settings scrollbar slider:hover,
+window.skyshot-settings scrollbar slider:active {
+  min-width: 8px;
+  background-color: rgba(245, 240, 246, 0.35);
+}
+
+/* Designed to be visible but not usable right now (Quality for PNG): 40 % */
+.settings-row.off {
+  opacity: 0.4;
+}
+
+/* Menu entries that can't be chosen here (a codec the graphics card can't encode) */
+.menu-item:disabled {
+  opacity: 0.4;
+  background: none;
+}
+
+/* Stepper: − value + */
+.settings-stepper {
+  border: 1px solid var(--overlay-hairline);
+  border-radius: var(--radius-control);
+  background-color: var(--color-field);
+}
+
+.settings-stepper > label.stepper-value {
+  min-width: 64px;
+  min-height: 32px;
+  border-left: 1px solid var(--overlay-hairline);
+  border-right: 1px solid var(--overlay-hairline);
+  font-size: var(--text-meta);
+  font-weight: 600;
+}
+
+.settings-stepper > button.stepper-button {
+  min-width: 32px;
+  min-height: 32px;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--color-text-muted);
+}
+
+.settings-stepper > button.stepper-button:hover {
+  background-color: var(--overlay-hover);
+}
+
+.settings-stepper > button.stepper-button:disabled {
+  opacity: 0.35;
+}
+
+/* =========================================================
+   Keyboard shortcuts
+   ========================================================= */
+.key {
+  min-height: 24px;
+  min-width: 8px;
+  padding: 0 8px;
+  border: 1px solid rgba(245, 240, 246, 0.07);
+  border-radius: 6px;
+  background-color: rgba(245, 240, 246, 0.07);
+  color: var(--color-text);
+  font-size: var(--text-small);
+  font-weight: 600;
+}
+
+/* The field: plain key caps; amber while waiting for keys and when they're free, red when taken */
+.shortcut-field {
+  padding: 4px 5px;
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-control);
+}
+
+.shortcut-field.recording,
+.shortcut-field.confirm {
+  border-color: var(--color-accent);
+  background-color: var(--color-field);
+}
+
+.shortcut-field.conflict {
+  border-color: #F07070;
+  background-color: var(--color-field);
+}
+
+button.shortcut-caps {
+  min-height: 24px;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: none;
+  box-shadow: none;
+}
+
+.shortcut-field:not(.recording):not(.confirm):not(.conflict) button.shortcut-caps:hover .key {
+  background-color: rgba(245, 240, 246, 0.12);
+}
+
+.shortcut-prompt {
+  padding: 0 7px;
+  color: var(--color-text-muted);
+  font-size: var(--text-meta);
+}
+
+/* The round ✓ that saves a new shortcut */
+button.shortcut-confirm {
+  min-width: 24px;
+  min-height: 24px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background-color: var(--color-warm-white);
+  box-shadow: none;
+  color: var(--color-text-on-light);
+}
+
+button.shortcut-confirm:hover {
+  background-color: #FFFFFF;
+}
+
+/* A question: the whole window dims (to its rounded edge), a card in the middle */
+.question-dim {
+  border-radius: 20px;
+  background-color: rgba(0, 0, 0, 0.55);
+}
+
+.question {
+  padding: 28px;
+  border: 1px solid rgba(245, 240, 246, 0.07);
+  border-radius: 20px;
+  background-color: var(--color-dialog);
+  box-shadow: var(--shadow-3);
+}
+
+.question-text {
+  color: var(--color-text-muted);
+  font-size: var(--text-meta);
+}
+
+.question-buttons {
+  margin-top: 18px;
+}
+
+/* =========================================================
+   About
+   ========================================================= */
+.about-identity {
+  padding: 20px;
+}
+
+.about-name {
+  color: var(--color-text);
+  font-size: var(--text-dialog);
+  font-weight: 700;
+}
+
+.about-copyright {
+  margin: 0 4px;
+}

@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Uninstall Skyshot
+Comment=Removes Skyshot again (your pictures and videos stay)
+Icon=edit-delete
+Exec=konsole --hold -e bash -c 'f=$(mktemp); if curl -fsL "https://raw.githubusercontent.com/Trantlion/skyshot/main/packaging/uninstall-skyshot.sh" -o "$f"; then bash "$f"; else printf "Skyshot couldn’t be removed.\\nIts download page couldn’t be reached. Check that you’re online and try again later.\\n"; fi; rm -f "$f"'
+Terminal=false
